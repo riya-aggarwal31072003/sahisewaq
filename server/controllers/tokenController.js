@@ -102,7 +102,8 @@ export const lookupToken = async (req, res, next) => {
 
     const token = await Token.findOne({
       tokenNo: tokenNo.toUpperCase(), mobile, date,
-    }).populate("serviceId", "name department prefix");
+        }).populate("serviceId", "name department prefix closeTime")
+      .populate("counterId", "name");
     if (!token) fail(res, 404, "Token not found");
 
     res.json({ success: true, data: token });
