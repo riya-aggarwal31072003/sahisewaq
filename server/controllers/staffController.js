@@ -2,6 +2,7 @@ import Counter from "../models/Counter.js";
 import Token from "../models/Token.js";
 import { todayIST } from "../utils/time.js";
 import { emitQueueUpdate } from "../socket.js";
+import Service from "../models/Service.js";
 
 const fail = (res, code, msg) => {
   res.status(code);
@@ -28,17 +29,19 @@ const getCurrent = (counter) =>
 export const myCounter = async (req, res, next) => {
   try {
     const counter = await getMyCounter(req, res);
-    const [current, waiting] = await Promise.all([
+    const [current, waiting, services] = await Promise.all([
       getCurrent(counter),
       Token.countDocuments({
         serviceId: { $in: counter.serviceIds },
         date: todayIST(),
         status: "waiting",
       }),
+      Service.find({ _id: { $in: counter.serviceIds } }).select("name prefix"),
     ]);
     res.json({
       success: true,
       counter: { _id: counter._id, name: counter.name, status: counter.status },
+      services,
       current,
       waiting,
     });
