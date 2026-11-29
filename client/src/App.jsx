@@ -8,6 +8,7 @@ import ComingSoon from "./pages/ComingSoon.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import Book from "./pages/Book.jsx";
 import TokenSuccess from "./pages/TokenSuccess.jsx";
+import Track from "./pages/Track.jsx";
 
 export default function App() {
   return (
@@ -18,7 +19,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/book" element={<Book />} />
           <Route path="/token" element={<TokenSuccess />} />
-          <Route path="/track" element={<ComingSoon title="Track Your Token" day={10} />} />
+          <Route path="/track" element={<Track />} />
           <Route path="/login" element={<Login />} />
           <Route
             path="/staff"
