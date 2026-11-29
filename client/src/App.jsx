@@ -9,6 +9,7 @@ import NotFound from "./pages/NotFound.jsx";
 import Book from "./pages/Book.jsx";
 import TokenSuccess from "./pages/TokenSuccess.jsx";
 import Track from "./pages/Track.jsx";
+import Staff from "./pages/Staff.jsx";
 
 export default function App() {
   return (
@@ -25,7 +26,7 @@ export default function App() {
             path="/staff"
             element={
               <ProtectedRoute roles={["staff"]}>
-                <ComingSoon title="Staff Dashboard" day={11} />
+                <Staff />
               </ProtectedRoute>
             }
           />
