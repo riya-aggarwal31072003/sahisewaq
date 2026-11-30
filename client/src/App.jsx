@@ -4,12 +4,12 @@ import Footer from "./components/Footer.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import Home from "./pages/Home.jsx";
 import Login from "./pages/Login.jsx";
-import ComingSoon from "./pages/ComingSoon.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import Book from "./pages/Book.jsx";
 import TokenSuccess from "./pages/TokenSuccess.jsx";
 import Track from "./pages/Track.jsx";
 import Staff from "./pages/Staff.jsx";
+import Admin from "./pages/Admin.jsx";
 
 export default function App() {
   return (
@@ -34,7 +34,7 @@ export default function App() {
             path="/admin"
             element={
               <ProtectedRoute roles={["admin"]}>
-                <ComingSoon title="Admin Dashboard" day={12} />
+                <Admin />
               </ProtectedRoute>
             }
           />
