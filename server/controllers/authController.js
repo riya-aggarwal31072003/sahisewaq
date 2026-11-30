@@ -44,3 +44,13 @@ export const registerUser = async (req, res, next) => {
     next(err);
   }
 };
+// GET /api/auth/users?role=staff  (admin)
+export const listUsers = async (req, res, next) => {
+  try {
+    const filter = req.query.role ? { role: req.query.role } : {};
+    const users = await User.find(filter).sort("name").populate("counterId", "name");
+    res.json({ success: true, data: users });
+  } catch (err) {
+    next(err);
+  }
+};

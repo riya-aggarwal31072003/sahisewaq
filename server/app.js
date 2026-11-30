@@ -16,6 +16,7 @@ import counterRoutes from "./routes/counterRoutes.js";
 import tokenRoutes from "./routes/tokenRoutes.js";
 import queueRoutes from "./routes/queueRoutes.js";
 import staffRoutes from "./routes/staffRoutes.js";
+import adminRoutes from "./routes/adminRoutes.js";
 
 const app = express();
 app.use(cors());
@@ -32,6 +33,7 @@ app.use("/api/counters", counterRoutes);
 app.use("/api/tokens", tokenRoutes);
 app.use("/api/queue", queueRoutes);
 app.use("/api/staff", staffRoutes);
+app.use("/api/admin", adminRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
