@@ -22,6 +22,8 @@ const tokenSchema = new mongoose.Schema(
     },
     priority: { type: Boolean, default: false },
         priorityReason: { type: String, trim: true, default: "" },
+        nearNotified: { type: Boolean, default: false },
+    delayNotifiedAt: { type: Date, default: null },
     calledAt: Date,
     completedAt: Date,
   },
