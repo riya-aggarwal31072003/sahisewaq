@@ -1,8 +1,9 @@
 import Counter from "../models/Counter.js";
 import Token from "../models/Token.js";
+import Service from "../models/Service.js";
 import { todayIST } from "../utils/time.js";
 import { emitQueueUpdate } from "../socket.js";
-import Service from "../models/Service.js";
+import { notifyCalled, notifyNearTurns, notifyDelay, safe } from "../utils/notify.js";
 
 const fail = (res, code, msg) => {
   res.status(code);
@@ -67,6 +68,7 @@ export const setStatus = async (req, res, next) => {
     counter.status = status;
     await counter.save();
     notify(counter, `counter-${status}`);
+    if (status !== "open") safe(notifyDelay(counter, status));
     res.json({ success: true, counter: { _id: counter._id, name: counter.name, status } });
   } catch (err) {
     next(err);
@@ -96,6 +98,8 @@ export const callNext = async (req, res, next) => {
     }
 
     emitQueueUpdate(token.serviceId._id, token.date, { reason: "called", tokenNo: token.tokenNo });
+    safe(notifyCalled(token._id));
+    safe(notifyNearTurns(token.serviceId._id, token.date));
     res.json({ success: true, data: token });
   } catch (err) {
     next(err);
@@ -114,6 +118,7 @@ const finish = (newStatus) => async (req, res, next) => {
     if (!token) fail(res, 404, "No in-progress token with this id at your counter");
 
     emitQueueUpdate(token.serviceId, token.date, { reason: newStatus, tokenNo: token.tokenNo });
+    safe(notifyNearTurns(token.serviceId, token.date));
     res.json({ success: true, data: token });
   } catch (err) {
     next(err);

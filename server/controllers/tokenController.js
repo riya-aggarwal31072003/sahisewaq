@@ -4,6 +4,7 @@ import Service from "../models/Service.js";
 import { todayIST, nowHHMM, isValidDate } from "../utils/time.js";
 import { getQueueInfo } from "../utils/queue.js";
 import { emitQueueUpdate } from "../socket.js";
+import { notifyConfirmation, notifyNearTurns, safe } from "../utils/notify.js";
 
 const MAX_DAYS_AHEAD = 7;
 const ACTIVE = ["waiting", "in-progress"];
@@ -86,8 +87,10 @@ export const createToken = async (req, res, next) => {
     doc.seq = seq;
     doc.tokenNo = tokenNo;
     await doc.save();
-            emitQueueUpdate(doc.serviceId, doc.date, { reason: "booked" });
-        res.status(201).json({ success: true, data: doc, queue: await getQueueInfo(doc) });
+
+    emitQueueUpdate(doc.serviceId, doc.date, { reason: "booked" });
+    safe(notifyConfirmation(doc._id));
+    res.status(201).json({ success: true, data: doc, queue: await getQueueInfo(doc) });
   } catch (err) {
     next(err);
   }
@@ -102,7 +105,8 @@ export const lookupToken = async (req, res, next) => {
 
     const token = await Token.findOne({
       tokenNo: tokenNo.toUpperCase(), mobile, date,
-        }).populate("serviceId", "name department prefix closeTime")
+    })
+      .populate("serviceId", "name department prefix closeTime")
       .populate("counterId", "name");
     if (!token) fail(res, 404, "Token not found");
 
@@ -118,7 +122,8 @@ export const cancelToken = async (req, res, next) => {
     const token = await loadOwnedToken(req, res);
     token.status = "cancelled";
     await token.save();
-        emitQueueUpdate(token.serviceId, token.date, { reason: "cancelled" });
+    emitQueueUpdate(token.serviceId, token.date, { reason: "cancelled" });
+    safe(notifyNearTurns(token.serviceId, token.date));
     res.json({ success: true, data: token });
   } catch (err) {
     next(err);
@@ -149,15 +154,20 @@ export const rescheduleToken = async (req, res, next) => {
     token.date = date;
     token.seq = seq;
     token.tokenNo = tokenNo;
+    token.nearNotified = false;
     await token.save();
-        emitQueueUpdate(token.serviceId, oldDate, { reason: "rescheduled-out" });
-    emitQueueUpdate(token.serviceId, token.date, { reason: "rescheduled-in" });
 
-        res.json({ success: true, data: token, queue: await getQueueInfo(token) });
+    emitQueueUpdate(token.serviceId, oldDate, { reason: "rescheduled-out" });
+    emitQueueUpdate(token.serviceId, token.date, { reason: "rescheduled-in" });
+    safe(notifyConfirmation(token._id));
+    safe(notifyNearTurns(token.serviceId, oldDate));
+
+    res.json({ success: true, data: token, queue: await getQueueInfo(token) });
   } catch (err) {
     next(err);
   }
 };
+
 // PUT /api/tokens/:id/priority   (admin)   body: { priority: true, reason: "Senior citizen" }
 export const setPriority = async (req, res, next) => {
   try {
@@ -169,8 +179,9 @@ export const setPriority = async (req, res, next) => {
     token.priority = priority;
     token.priorityReason = priority ? (req.body.reason || "").trim() : "";
     await token.save();
-        emitQueueUpdate(token.serviceId, token.date, { reason: "priority" });
 
+    emitQueueUpdate(token.serviceId, token.date, { reason: "priority" });
+    safe(notifyNearTurns(token.serviceId, token.date));
     res.json({ success: true, data: token, queue: await getQueueInfo(token) });
   } catch (err) {
     next(err);
