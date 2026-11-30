@@ -22,3 +22,6 @@ export const formatDate = (ymd) =>
     day: "numeric",
     month: "short",
   });
+// "28 Nov"
+export const shortDate = (ymd) =>
+  new Date(`${ymd}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "short" });

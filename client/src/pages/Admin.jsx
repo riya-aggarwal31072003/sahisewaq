@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { socket } from "../api/socket.js";
 import Monitor from "./admin/Monitor.jsx";
+import Reports from "./admin/Reports.jsx";
 import Priority from "./admin/Priority.jsx";
 import Services from "./admin/Services.jsx";
 import Counters from "./admin/Counters.jsx";
@@ -9,6 +10,7 @@ import Offices from "./admin/Offices.jsx";
 
 const TABS = [
   { id: "monitor", label: "Live monitor", Component: Monitor },
+  { id: "reports", label: "Reports", Component: Reports },
   { id: "priority", label: "Priority tokens", Component: Priority },
   { id: "services", label: "Services", Component: Services },
   { id: "counters", label: "Counters", Component: Counters },
