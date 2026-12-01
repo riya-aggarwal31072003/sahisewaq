@@ -33,5 +33,9 @@ const tokenSchema = new mongoose.Schema(
 // A token number can never repeat for the same service on the same day
 tokenSchema.index({ serviceId: 1, date: 1, seq: 1 }, { unique: true });
 tokenSchema.index({ serviceId: 1, date: 1, status: 1 });
+tokenSchema.index({ serviceId: 1, date: 1, status: 1, priority: -1, seq: 1 });
+tokenSchema.index({ tokenNo: 1, mobile: 1, date: 1 });
+tokenSchema.index({ counterId: 1, status: 1 });
+tokenSchema.index({ date: 1 });
 
 export default mongoose.model("Token", tokenSchema);
