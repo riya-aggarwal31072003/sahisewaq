@@ -2,7 +2,7 @@
 
 @theme {
   --color-brand-navy: #1e3a8a;
-  --color-brand-teal: #0d9488;
+  --color-brand-teal: #0f766e;
   --color-brand-saffron: #f59e0b;
   --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
 }
@@ -11,4 +11,33 @@ body {
   margin: 0;
   background: #f8fafc;
   color: #0f172a;
+}
+
+button:not(:disabled),
+[role="tab"],
+select,
+summary {
+  cursor: pointer;
+}
+
+/* Clear keyboard focus for everyone who navigates with Tab */
+:focus-visible {
+  outline: 3px solid var(--color-brand-navy);
+  outline-offset: 2px;
+}
+
+main:focus,
+main:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
