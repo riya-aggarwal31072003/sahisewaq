@@ -9,7 +9,8 @@
     "start": "node server.js",
     "seed": "node seed.js",
     "seed:demo": "node seed-demo.js",
-    "smoke": "node scripts/smoke-test.js"
+    "smoke": "node scripts/smoke-test.js",
+    "seed:live": "node seed-live.js"
   },
   "keywords": [],
   "author": "",

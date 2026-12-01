@@ -56,6 +56,10 @@ const getMailer = () => {
 };
 
 const sendEmail = async (to, subject, text, html) => {
+      if (process.env.EMAIL_MODE === "off") {
+    console.log(`[email:simulated] to ${to}: ${subject}`);
+    return { status: "simulated" };
+  }
   try {
     const m = await getMailer();
     const info = await m.transport.sendMail({ from: m.from, to, subject, text, html });
