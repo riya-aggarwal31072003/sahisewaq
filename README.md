@@ -30,7 +30,7 @@ Citizens book a token online, watch the queue live and get notified when their t
 |---|---|---|
 | Citizen | no login needed | |
 | Staff (Counter 1) | ravi@sahisewaq.com | Staff@123 |
-| Admin | admin@sahisewaq.com | Admin@123 |
+The admin dashboard is private. The screenshots above show it, and I'm happy to give a live walkthrough.
 
 These are demo accounts on a demo database with sample data. Please do not enter real personal information.
 
